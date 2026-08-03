@@ -1,0 +1,128 @@
+.ui-badge {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+
+  border: 1px solid transparent;
+  border-radius: 999px;
+
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ui-badge-small {
+  min-height: 24px;
+  padding: 0 9px;
+  font-size: 11px;
+}
+
+.ui-badge-medium {
+  min-height: 29px;
+  padding: 0 11px;
+  font-size: 12px;
+}
+
+.ui-badge-large {
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.ui-badge-neutral {
+  color: var(--gray-700);
+  background: var(--gray-100);
+  border-color: var(--gray-300);
+}
+
+.ui-badge-primary {
+  color: var(--primary-700);
+  background: var(--primary-100);
+  border-color: var(--primary-300);
+}
+
+.ui-badge-accent {
+  color: #a55c7d;
+  background: var(--accent-100);
+  border-color: var(--accent-300);
+}
+
+.ui-badge-success {
+  color: #2f7c57;
+  background: rgba(73, 178, 125, 0.12);
+  border-color: rgba(73, 178, 125, 0.24);
+}
+
+.ui-badge-warning {
+  color: #9c6821;
+  background: rgba(230, 167, 78, 0.13);
+  border-color: rgba(230, 167, 78, 0.25);
+}
+
+.ui-badge-danger {
+  color: #b44f5f;
+  background: rgba(225, 102, 116, 0.12);
+  border-color: rgba(225, 102, 116, 0.24);
+}
+
+.ui-badge-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: currentColor;
+}
+/*========================================
+STATUS DOT
+========================================*/
+
+.ui-status-dot{
+
+    width:10px;
+    height:10px;
+
+    border-radius:50%;
+
+    display:inline-block;
+
+    flex-shrink:0;
+
+}
+
+.ui-status-success{
+
+    background:#49B27D;
+
+    box-shadow:
+    0 0 10px rgba(73,178,125,.35);
+
+}
+
+.ui-status-warning{
+
+    background:#E6A74E;
+
+    box-shadow:
+    0 0 10px rgba(230,167,78,.35);
+
+}
+
+.ui-status-danger{
+
+    background:#E16674;
+
+    box-shadow:
+    0 0 10px rgba(225,102,116,.35);
+
+}
+
+.ui-status-primary{
+
+    background:#7357D9;
+
+    box-shadow:
+    0 0 10px rgba(115,87,217,.35);
+
+}

@@ -1,0 +1,1198 @@
+/* =========================================================
+   SPEECHCARE CLINIC CALENDAR
+========================================================= */
+
+.clinic-calendar {
+  width: 100%;
+  min-width: 0;
+  margin-top: 18px;
+}
+
+.appointments-view-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  width: fit-content;
+  margin-top: 18px;
+  padding: 6px !important;
+
+  border-radius: 16px;
+}
+
+.appointments-view-switcher button {
+  min-height: 40px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  padding: 0 15px;
+
+  color: var(--text-soft);
+  background: transparent;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.appointments-view-switcher button:hover {
+  color: var(--violet-700);
+  background: var(--violet-50);
+}
+
+.appointments-view-switcher button.active {
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--violet-600),
+      var(--violet-500) 56%,
+      var(--pink-500)
+    );
+
+  box-shadow:
+    0 10px 24px
+    rgba(115, 95, 196, 0.2);
+}
+
+/* =========================================================
+   CALENDAR HEADER
+========================================================= */
+
+.clinic-calendar-header {
+  position: relative;
+  overflow: hidden;
+
+  display: grid;
+  grid-template-columns:
+    minmax(220px, 1fr)
+    auto
+    auto;
+
+  align-items: center;
+  gap: 18px;
+
+  padding: 18px 20px !important;
+
+  background:
+    radial-gradient(
+      circle at 94% 6%,
+      rgba(230, 184, 202, 0.28),
+      transparent 24%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.98),
+      rgba(250, 247, 255, 0.97)
+    ) !important;
+
+  border:
+    1px solid
+    var(--border-violet) !important;
+
+  border-radius: 22px !important;
+
+  box-shadow:
+    var(--shadow-card) !important;
+}
+
+.clinic-calendar-header::after {
+  content: "";
+
+  width: 120px;
+  height: 120px;
+
+  position: absolute;
+  top: -70px;
+  right: -35px;
+
+  background:
+    linear-gradient(
+      145deg,
+      var(--violet-200),
+      var(--pink-200)
+    );
+
+  border-radius: 50%;
+  opacity: 0.42;
+
+  pointer-events: none;
+}
+
+.clinic-calendar-title {
+  position: relative;
+  z-index: 1;
+
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.clinic-calendar-title > div {
+  width: 46px;
+  height: 46px;
+
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 auto;
+
+  color: var(--violet-700);
+
+  background:
+    linear-gradient(
+      145deg,
+      var(--violet-100),
+      var(--pink-100)
+    );
+
+  border:
+    1px solid
+    var(--border-violet);
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 10px 24px
+    rgba(115, 95, 196, 0.09);
+}
+
+.clinic-calendar-title span {
+  min-width: 0;
+}
+
+.clinic-calendar-title small {
+  display: block;
+
+  color: var(--violet-600);
+
+  font-size: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+}
+
+.clinic-calendar-title strong {
+  display: block;
+
+  margin-top: 4px;
+
+  color: var(--text-heading);
+
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.45px;
+}
+
+.clinic-calendar-statistics {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.clinic-calendar-navigation {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.clinic-calendar-navigation > button:not(.ui-button) {
+  width: 39px;
+  height: 39px;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--violet-700);
+
+  background:
+    rgba(255, 255, 255, 0.82);
+
+  border:
+    1px solid
+    var(--border-violet);
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 8px 18px
+    rgba(76, 58, 112, 0.05);
+
+  cursor: pointer;
+}
+
+.clinic-calendar-navigation > button:not(.ui-button):hover {
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--violet-600),
+      var(--pink-500)
+    );
+
+  border-color: transparent;
+
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   CALENDAR SHELL
+========================================================= */
+
+.clinic-calendar-shell {
+  overflow: hidden;
+
+  margin-top: 14px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #ffffff,
+      #fcfbff
+    ) !important;
+
+  border:
+    1px solid
+    var(--border) !important;
+
+  border-radius: 23px !important;
+
+  box-shadow:
+    var(--shadow-soft) !important;
+}
+
+.clinic-calendar-weekdays {
+  display: grid;
+  grid-template-columns:
+    repeat(7, minmax(0, 1fr));
+
+  min-height: 56px;
+
+  background:
+    linear-gradient(
+      180deg,
+      var(--violet-50),
+      rgba(249, 234, 240, 0.34)
+    );
+
+  border-bottom:
+    1px solid
+    var(--border);
+}
+
+.clinic-calendar-weekdays > div {
+  min-width: 0;
+
+  display: grid;
+  place-items: center;
+
+  padding: 10px 6px;
+
+  border-right:
+    1px solid
+    rgba(233, 229, 239, 0.9);
+
+  text-align: center;
+}
+
+.clinic-calendar-weekdays > div:last-child {
+  border-right: 0;
+}
+
+.clinic-calendar-weekdays span {
+  display: none;
+
+  color: var(--violet-700);
+
+  font-size: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.65px;
+}
+
+.clinic-calendar-weekdays strong {
+  color: #5a5066;
+
+  font-size: 9px;
+  font-weight: 800;
+}
+
+/* =========================================================
+   MONTH GRID
+========================================================= */
+
+.clinic-calendar-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(7, minmax(0, 1fr));
+
+  background:
+    var(--border);
+  gap: 1px;
+}
+
+.clinic-calendar-day {
+  min-width: 0;
+  min-height: 154px;
+
+  position: relative;
+  overflow: hidden;
+
+  padding: 10px;
+
+  background:
+    rgba(255, 255, 255, 0.98);
+
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.clinic-calendar-day:hover {
+  z-index: 2;
+
+  background:
+    linear-gradient(
+      145deg,
+      #ffffff,
+      var(--violet-50)
+    );
+
+  box-shadow:
+    inset 0 0 0 1px
+    var(--border-violet);
+}
+
+.clinic-calendar-day.outside-month {
+  background:
+    rgba(249, 248, 252, 0.82);
+}
+
+.clinic-calendar-day.outside-month
+.clinic-calendar-day-header > span,
+.clinic-calendar-day.outside-month
+.calendar-appointment-chip {
+  opacity: 0.38;
+}
+
+.clinic-calendar-day.today {
+  background:
+    radial-gradient(
+      circle at 86% 10%,
+      rgba(209, 141, 167, 0.14),
+      transparent 28%
+    ),
+    linear-gradient(
+      145deg,
+      #ffffff,
+      var(--violet-50)
+    );
+}
+
+.clinic-calendar-day.today::before {
+  content: "";
+
+  width: 4px;
+
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      var(--violet-500),
+      var(--pink-500)
+    );
+
+  border-radius: 999px;
+}
+
+.clinic-calendar-day-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  margin-bottom: 9px;
+}
+
+.clinic-calendar-day-header > span {
+  width: 29px;
+  height: 29px;
+
+  display: grid;
+  place-items: center;
+
+  color: #62596d;
+
+  border-radius: 10px;
+
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.clinic-calendar-day.today
+.clinic-calendar-day-header > span {
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      145deg,
+      var(--violet-600),
+      var(--pink-500)
+    );
+
+  box-shadow:
+    0 8px 18px
+    rgba(115, 95, 196, 0.24);
+}
+
+.clinic-calendar-add-button {
+  width: 27px;
+  height: 27px;
+
+  display: grid;
+  place-items: center;
+
+  opacity: 0;
+
+  color: var(--violet-700);
+
+  background:
+    var(--violet-100);
+
+  border:
+    1px solid
+    var(--border-violet);
+
+  border-radius: 9px;
+
+  cursor: pointer;
+
+  transform:
+    translateY(3px);
+}
+
+.clinic-calendar-day:hover
+.clinic-calendar-add-button {
+  opacity: 1;
+
+  transform:
+    translateY(0);
+}
+
+.clinic-calendar-add-button:hover {
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--violet-600),
+      var(--pink-500)
+    );
+
+  border-color: transparent;
+}
+
+/* =========================================================
+   APPOINTMENT CHIPS
+========================================================= */
+
+.clinic-calendar-day-events {
+  display: grid;
+  gap: 6px;
+}
+
+.calendar-appointment-chip {
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+
+  display: grid;
+  grid-template-columns:
+    4px
+    minmax(0, 1fr);
+
+  align-items: stretch;
+  gap: 8px;
+
+  padding: 7px 8px 7px 0;
+
+  color: inherit;
+
+  background:
+    var(--surface-soft);
+
+  border:
+    1px solid
+    #f0ecf4;
+
+  border-radius: 11px;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    border-color 160ms ease;
+}
+
+.calendar-appointment-chip:hover {
+  transform:
+    translateY(-1px)
+    translateX(1px);
+
+  box-shadow:
+    0 9px 20px
+    rgba(70, 53, 104, 0.09);
+}
+
+.calendar-chip-status {
+  width: 4px;
+  min-height: 100%;
+
+  display: block;
+
+  border-radius:
+    0
+    999px
+    999px
+    0;
+}
+
+.calendar-appointment-chip.scheduled {
+  background:
+    linear-gradient(
+      145deg,
+      var(--violet-50),
+      #ffffff
+    );
+
+  border-color:
+    var(--border-violet);
+}
+
+.calendar-appointment-chip.scheduled
+.calendar-chip-status {
+  background:
+    var(--violet-500);
+}
+
+.calendar-appointment-chip.completed {
+  background:
+    linear-gradient(
+      145deg,
+      #eff8f4,
+      #ffffff
+    );
+
+  border-color:
+    #d7ebe3;
+}
+
+.calendar-appointment-chip.completed
+.calendar-chip-status {
+  background:
+    #67a28b;
+}
+
+.calendar-appointment-chip.cancelled {
+  background:
+    linear-gradient(
+      145deg,
+      var(--pink-100),
+      #ffffff
+    );
+
+  border-color:
+    var(--pink-200);
+}
+
+.calendar-appointment-chip.cancelled
+.calendar-chip-status {
+  background:
+    var(--pink-600);
+}
+
+.calendar-appointment-chip.no-show {
+  background:
+    linear-gradient(
+      145deg,
+      #fbf1e4,
+      #ffffff
+    );
+
+  border-color:
+    #efdcc1;
+}
+
+.calendar-appointment-chip.no-show
+.calendar-chip-status {
+  background:
+    #c4935f;
+}
+
+.calendar-chip-content {
+  min-width: 0;
+
+  display: block;
+}
+
+.calendar-chip-content strong {
+  display: block;
+
+  overflow: hidden;
+
+  color: #51495c;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-chip-content small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  margin-top: 4px;
+
+  color: var(--text-soft);
+
+  font-size: 7px;
+  font-weight: 700;
+}
+
+.calendar-chip-content small svg {
+  flex: 0 0 auto;
+}
+
+.clinic-calendar-more {
+  width: 100%;
+
+  padding: 5px 7px;
+
+  color: var(--violet-700);
+
+  background: transparent;
+
+  border-radius: 8px;
+
+  font-size: 7px;
+  font-weight: 800;
+
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.clinic-calendar-more:hover {
+  background: var(--violet-100);
+}
+
+/* =========================================================
+   LEGEND
+========================================================= */
+
+.clinic-calendar-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+
+  margin-top: 12px;
+  padding: 0 4px;
+}
+
+.clinic-calendar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  color: var(--text-soft);
+
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.clinic-calendar-legend i {
+  width: 9px;
+  height: 9px;
+
+  display: block;
+
+  border-radius: 50%;
+}
+
+.clinic-calendar-legend i.scheduled {
+  background: var(--violet-500);
+}
+
+.clinic-calendar-legend i.completed {
+  background: #67a28b;
+}
+
+.clinic-calendar-legend i.cancelled {
+  background: var(--pink-600);
+}
+
+.clinic-calendar-legend i.no-show {
+  background: #c4935f;
+}
+
+/* =========================================================
+   APPOINTMENT POPUP
+========================================================= */
+
+.calendar-popup-backdrop {
+  position: fixed;
+  z-index: 220;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+
+  padding: 20px;
+
+  background:
+    rgba(34, 22, 54, 0.52);
+
+  backdrop-filter:
+    blur(8px);
+
+  animation:
+    calendarBackdropEnter
+    180ms ease both;
+}
+
+.calendar-appointment-popup {
+  width:
+    min(620px, 100%);
+
+  max-height:
+    calc(100vh - 40px);
+
+  overflow-y: auto;
+
+  padding: 25px;
+
+  color: var(--text-main);
+
+  background:
+    rgba(255, 255, 255, 0.97);
+
+  border:
+    1px solid
+    rgba(255, 255, 255, 0.7);
+
+  border-radius: 26px;
+
+  box-shadow:
+    0 32px 90px
+    rgba(31, 18, 51, 0.3),
+    inset 0 1px 0
+    rgba(255, 255, 255, 0.9);
+
+  animation:
+    calendarPopupEnter
+    260ms
+    cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+}
+
+.calendar-popup-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.calendar-popup-header span {
+  display: block;
+
+  color: var(--violet-600);
+
+  font-size: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.calendar-popup-header h3 {
+  margin: 7px 0 0;
+
+  color: var(--text-heading);
+
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.calendar-popup-close {
+  width: 39px;
+  height: 39px;
+
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 auto;
+
+  color: var(--text-soft);
+
+  background:
+    var(--surface-soft);
+
+  border:
+    1px solid
+    var(--border);
+
+  border-radius: 12px;
+
+  cursor: pointer;
+}
+
+.calendar-popup-close:hover {
+  color: #ffffff;
+
+  background:
+    var(--pink-600);
+
+  border-color:
+    var(--pink-600);
+
+  transform:
+    rotate(4deg);
+}
+
+.calendar-popup-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-top: 20px;
+  padding: 13px;
+
+  background:
+    var(--surface-soft);
+
+  border:
+    1px solid
+    #f0ecf4;
+
+  border-radius: 15px;
+}
+
+.calendar-popup-status-control {
+  width: 170px;
+  min-height: 40px;
+
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.calendar-popup-details {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 11px;
+
+  margin-top: 16px;
+}
+
+.calendar-popup-details > div {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  padding: 13px;
+
+  background:
+    linear-gradient(
+      145deg,
+      var(--surface-soft),
+      #ffffff
+    );
+
+  border:
+    1px solid
+    #f0ecf4;
+
+  border-radius: 14px;
+}
+
+.calendar-popup-details svg {
+  flex: 0 0 auto;
+
+  color: var(--violet-600);
+}
+
+.calendar-popup-details small,
+.calendar-popup-note > span {
+  display: block;
+
+  color: var(--text-light);
+
+  font-size: 7px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.65px;
+}
+
+.calendar-popup-details strong {
+  display: block;
+
+  margin-top: 5px;
+
+  overflow: hidden;
+
+  color: #51495c;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-popup-note {
+  margin-top: 14px;
+  padding: 14px;
+
+  background:
+    linear-gradient(
+      145deg,
+      var(--violet-50),
+      var(--pink-100)
+    );
+
+  border:
+    1px solid
+    var(--border-violet);
+
+  border-radius: 14px;
+}
+
+.calendar-popup-note p {
+  margin: 7px 0 0;
+
+  color: #5d5568;
+
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.calendar-popup-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  margin-top: 18px;
+  padding-top: 18px;
+
+  border-top:
+    1px solid
+    var(--border);
+}
+
+.calendar-popup-delete.ui-button {
+  margin-left: auto;
+
+  color: var(--pink-700);
+
+  background:
+    var(--pink-100);
+
+  border:
+    1px solid
+    var(--pink-200);
+}
+
+.calendar-popup-delete.ui-button:hover {
+  color: #ffffff;
+
+  background:
+    var(--pink-600);
+
+  border-color:
+    var(--pink-600);
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes calendarBackdropEnter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes calendarPopupEnter {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(16px)
+      scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1180px) {
+  .clinic-calendar-header {
+    grid-template-columns:
+      minmax(220px, 1fr)
+      auto;
+  }
+
+  .clinic-calendar-statistics {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .clinic-calendar-day {
+    min-height: 140px;
+  }
+}
+
+@media (max-width: 900px) {
+  .clinic-calendar {
+    overflow-x: auto;
+
+    padding-bottom: 6px;
+  }
+
+  .clinic-calendar-header {
+    min-width: 820px;
+  }
+
+  .clinic-calendar-shell {
+    min-width: 820px;
+  }
+
+  .clinic-calendar-legend {
+    min-width: 820px;
+  }
+
+  .clinic-calendar-weekdays span {
+    display: block;
+  }
+
+  .clinic-calendar-weekdays strong {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .appointments-view-switcher {
+    width: 100%;
+  }
+
+  .appointments-view-switcher button {
+    flex: 1;
+  }
+
+  .clinic-calendar-header {
+    grid-template-columns: 1fr;
+
+    align-items: stretch;
+  }
+
+  .clinic-calendar-statistics {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .clinic-calendar-navigation {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .calendar-popup-status {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .calendar-popup-status-control {
+    width: 100%;
+  }
+
+  .calendar-popup-details {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-popup-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .calendar-popup-actions .ui-button {
+    width: 100%;
+  }
+
+  .calendar-popup-delete.ui-button {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clinic-calendar *,
+  .calendar-popup-backdrop *,
+  .clinic-calendar *::before,
+  .clinic-calendar *::after {
+    animation-duration:
+      0.001ms !important;
+
+    animation-iteration-count:
+      1 !important;
+  }
+}
