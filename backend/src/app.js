@@ -20,34 +20,58 @@ const errorMiddleware = require("./middleware/errorMiddleware");
 const app = express();
 
 /* ===========================
-   Middleware
+   CORS
 =========================== */
 
 const allowedOrigins = [
   "http://localhost:5173",
   process.env.FRONTEND_URL,
-];
+].filter(Boolean);
 
 app.use(
   cors({
     origin(origin, callback) {
+      const isVercelDomain =
+        origin &&
+        /^https:\/\/.+\.vercel\.app$/.test(origin);
+
       if (
         !origin ||
-        allowedOrigins.includes(origin)
+        allowedOrigins.includes(origin) ||
+        isVercelDomain
       ) {
         callback(null, true);
-      } else {
-        callback(
-          new Error(
-            "Not allowed by CORS"
-          )
-        );
+        return;
       }
+
+      callback(
+        new Error(
+          `Origin not allowed by CORS: ${origin}`
+        )
+      );
     },
 
     credentials: true,
+
+    methods: [
+      "GET",
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE",
+      "OPTIONS",
+    ],
+
+    allowedHeaders: [
+      "Content-Type",
+      "Authorization",
+    ],
   })
 );
+
+/* ===========================
+   Middleware
+=========================== */
 
 app.use(express.json());
 
@@ -65,7 +89,10 @@ app.use("/api/auth", authRoutes);
 
 app.use("/api/patients", patientRoutes);
 
-app.use("/api/appointments", appointmentRoutes);
+app.use(
+  "/api/appointments",
+  appointmentRoutes
+);
 
 app.use("/api/sessions", sessionRoutes);
 
@@ -77,7 +104,10 @@ app.use("/api/documents", documentRoutes);
 
 app.use("/api/settings", settingsRoutes);
 
-app.use("/api/notifications", notificationRoutes);
+app.use(
+  "/api/notifications",
+  notificationRoutes
+);
 
 app.use("/api/dashboard", dashboardRoutes);
 
@@ -87,34 +117,45 @@ app.use("/api/dashboard", dashboardRoutes);
 
 app.get("/", (request, response) => {
   response.json({
-    message: "SpeechCare Backend Running",
+    message:
+      "SpeechCare Backend Running",
   });
 });
 
-app.get("/api/health", async (request, response) => {
-  try {
-    const result = await pool.query(
-      "SELECT NOW() AS current_time"
-    );
+app.get(
+  "/api/health",
+  async (request, response) => {
+    try {
+      const result =
+        await pool.query(
+          "SELECT NOW() AS current_time"
+        );
 
-    response.json({
-      status: "success",
-      message: "Backend and database are connected.",
-      databaseTime: result.rows[0].current_time,
-    });
-  } catch (error) {
-    console.error(error);
+      response.json({
+        status: "success",
+        message:
+          "Backend and database are connected.",
+        databaseTime:
+          result.rows[0].current_time,
+      });
+    } catch (error) {
+      console.error(
+        "Health check error:",
+        error
+      );
 
-    response.status(500).json({
-      status: "error",
-      message: "Could not connect to the database.",
-    });
+      response.status(500).json({
+        status: "error",
+        message:
+          "Could not connect to the database.",
+      });
+    }
   }
-});
+);
 
 /* ===========================
    Error Handling
-   (These MUST be last)
+   These must remain last
 =========================== */
 
 app.use(notFoundMiddleware);
